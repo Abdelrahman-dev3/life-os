@@ -1,0 +1,109 @@
+/* Motion system: page and list transitions, cursor light, depth and loading states. Everything here is off under reduced motion (see motion.css). */
+:root { --spring: cubic-bezier(.22, 1.2, .36, 1); --glide: cubic-bezier(.16, 1, .3, 1); --glow: light-dark(rgba(99, 102, 241, .13), rgba(129, 140, 248, .17)); --glow-edge: light-dark(rgba(99, 102, 241, .75), rgba(165, 180, 252, .8)); }
+
+* { scrollbar-width: thin; scrollbar-color: light-dark(#cbd5e1, #3a4560) transparent; }
+.life-sidebar, .life-mobile-panel { scrollbar-color: transparent transparent; transition: scrollbar-color .3s; }
+.life-sidebar:hover, .life-mobile-panel:hover { scrollbar-color: light-dark(#cbd5e1, #3a4560) transparent; }
+html { -webkit-tap-highlight-color: transparent; }
+
+/* Pages */
+.page-enter-active { transition: opacity .38s var(--glide), transform .38s var(--glide); }
+.page-leave-active { transition: opacity .14s ease-in, transform .14s ease-in; }
+.page-enter-from { opacity: 0; transform: translateY(14px); }
+.page-leave-to { opacity: 0; transform: translateY(-6px); }
+.fade-enter-active, .fade-leave-active { transition: opacity .25s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.route-progress { position: fixed; z-index: 120; top: 0; inset-inline: 0; height: 3px; overflow: hidden; pointer-events: none; }
+.route-progress span { display: block; width: 40%; height: 100%; border-radius: 3px; background: linear-gradient(90deg, transparent, #4f46e5, #a855f7, #ec4899); animation: route-slide 1s var(--life-ease-in-out) infinite; }
+@keyframes route-slide { from { transform: translateX(260%); } to { transform: translateX(-120%); } }
+
+/* Cards arrive one after another */
+:is(.modules-grid, .hero-stats, .quick-grid, .task-stat-row, .module-stats, .record-grid, .plan-report-row, .project-metric-row, .planning-horizons, .analytics-area-grid, .analytics-kpis, .team-summary, .billing-plans, .privacy-grid, .admin-metrics, .task-board, .project-kanban) > * { --n: 0; animation: card-in .6s var(--glide) calc(var(--n) * 42ms) backwards; }
+:is(.modules-grid, .hero-stats, .record-grid, .analytics-area-grid, .planning-horizons, .billing-plans, .quick-grid, .task-stat-row, .module-stats, .plan-report-row, .project-metric-row, .analytics-kpis, .team-summary, .privacy-grid, .admin-metrics, .task-board, .project-kanban) > :nth-child(2) { --n: 1; }
+:is(.modules-grid, .hero-stats, .record-grid, .analytics-area-grid, .planning-horizons, .billing-plans, .quick-grid, .task-stat-row, .module-stats, .plan-report-row, .project-metric-row, .analytics-kpis, .team-summary, .privacy-grid, .admin-metrics, .task-board, .project-kanban) > :nth-child(3) { --n: 2; }
+:is(.modules-grid, .hero-stats, .record-grid, .analytics-area-grid, .planning-horizons, .task-stat-row, .plan-report-row, .project-metric-row, .admin-metrics, .task-board, .project-kanban) > :nth-child(4) { --n: 3; }
+:is(.modules-grid, .record-grid, .analytics-area-grid, .planning-horizons) > :nth-child(5) { --n: 4; }
+:is(.modules-grid, .record-grid, .analytics-area-grid, .planning-horizons) > :nth-child(6) { --n: 5; }
+:is(.modules-grid, .record-grid, .analytics-area-grid) > :nth-child(7) { --n: 6; }
+:is(.modules-grid, .record-grid, .analytics-area-grid) > :nth-child(8) { --n: 7; }
+:is(.modules-grid, .record-grid, .analytics-area-grid) > :nth-child(9) { --n: 8; }
+:is(.modules-grid, .record-grid, .analytics-area-grid) > :nth-child(n+10) { --n: 9; }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.progress-track > span { animation: bar-grow 1s var(--glide) .25s backwards; }
+@keyframes bar-grow { from { width: 0; } }
+:is(.hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric) strong { font-variant-numeric: tabular-nums; }
+.life-mobile-drawer { z-index: 65; }
+
+/* Lists reorder instead of jumping */
+.list-move { transition: transform .5s var(--glide) !important; }
+.list-leave-active { transition: opacity .2s, transform .2s !important; }
+.list-leave-to { opacity: 0; transform: scale(.94); }
+.task-board-stack > .list-enter-active { animation: card-in .45s var(--glide) backwards; }
+.task-board-column { transition: border-color .25s, background-color .25s, box-shadow .25s; }
+.task-board-column.drop-target { border-color: light-dark(#a5b4fc, #5f6bb8); box-shadow: 0 0 0 3px light-dark(rgba(99, 102, 241, .14), rgba(129, 140, 248, .18)); }
+.task-board-card.dragging { opacity: .55; rotate: 2deg; scale: .98; }
+
+/* Dialogs and drawer */
+.dialog-enter-active, .dialog-leave-active { transition: opacity .22s ease; }
+.dialog-enter-active > div { transition: transform .38s var(--spring), opacity .22s; }
+.dialog-leave-active > div { transition: transform .16s ease-in, opacity .16s; }
+.dialog-enter-from, .dialog-leave-to { opacity: 0; }
+.dialog-enter-from > div { transform: translateY(22px) scale(.94); opacity: 0; }
+.dialog-leave-to > div { transform: scale(.97); opacity: 0; }
+.drawer-enter-active, .drawer-leave-active { transition: opacity .28s; }
+.drawer-enter-active .life-mobile-panel { transition: transform .42s var(--glide); } .drawer-leave-active .life-mobile-panel { transition: transform .22s ease-in; }
+.drawer-enter-from, .drawer-leave-to { opacity: 0; }
+.drawer-enter-from .life-mobile-panel, .drawer-leave-to .life-mobile-panel { transform: translateX(100%); }
+html[dir="ltr"] :is(.drawer-enter-from, .drawer-leave-to) .life-mobile-panel { transform: translateX(-100%); }
+
+/* Sidebar */
+.life-nav { position: relative; }
+.life-nav-link { position: relative; z-index: 1; transition: color .25s, transform .35s var(--glide); }
+.life-nav-link:hover, .life-nav-link.active { background: none; }
+.life-nav-pill { position: absolute; z-index: 0; inset-inline: 0; top: 0; border-radius: 10px; background: linear-gradient(90deg, rgba(79, 70, 229, .13), rgba(236, 72, 153, .06)); opacity: 0; pointer-events: none; transition: transform .42s var(--glide), height .3s var(--glide), opacity .25s, background-color .25s; }
+.life-nav-pill.visible { opacity: 1; }
+.life-nav-pill::before { content: ""; position: absolute; inset-inline-start: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: linear-gradient(#4f46e5, #ec4899); transition: transform .3s var(--glide); }
+.life-nav-pill.hover::before { transform: scaleY(.55); }
+.life-sidebar-footer { position: sticky; z-index: 3; bottom: -14px; margin-inline: -14px; padding: 12px 14px 14px; border-top: 1px solid var(--ui-line); background: light-dark(rgba(255, 255, 255, .92), rgba(27, 32, 46, .92)); backdrop-filter: blur(10px); }
+.appearance-quick { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.life-mobile-panel .appearance-quick { margin: 18px 4px 12px; padding-top: 16px; border-top: 1px solid var(--ui-line); }
+.quick-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ui-muted); font-size: calc(10px * var(--fs)); font-weight: 600; }
+.quick-segment { position: relative; display: grid; grid-template-columns: repeat(3, 38px); padding: 3px; border-radius: 10px; background: light-dark(#eef1f7, #131a29); }
+.quick-segment::before { content: ""; position: absolute; top: 3px; bottom: 3px; inset-inline-start: 3px; width: 38px; border-radius: 8px; background: var(--ui-surface); box-shadow: 0 2px 8px light-dark(rgba(23, 32, 51, .13), rgba(0, 0, 0, .45)); transform: translateX(calc(var(--index) * -38px)); transition: transform .4s var(--spring); }
+html[dir="ltr"] .quick-segment::before { transform: translateX(calc(var(--index) * 38px)); }
+.quick-segment button { position: relative; display: grid; place-items: center; height: 28px; color: var(--ui-muted); }
+.quick-segment button.active, .quick-segment button:hover { color: var(--ui-accent); }
+html[dir="ltr"] .life-ai-button { left: auto; right: 24px; }
+
+/* Cursor light and depth */
+:is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .quick-grid > a, .pricing-grid article, .team-summary > article) { position: relative; }
+:is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .quick-grid > a, .pricing-grid article, .team-summary > article)::before,
+:is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .quick-grid > a, .pricing-grid article, .team-summary > article)::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity .35s; }
+:is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .quick-grid > a, .pricing-grid article, .team-summary > article)::before { background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 68%); }
+:is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .quick-grid > a, .pricing-grid article, .team-summary > article)::after { padding: 1.5px; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--glow-edge), transparent 70%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .quick-grid > a, .pricing-grid article, .team-summary > article):hover::before,
+    :is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .quick-grid > a, .pricing-grid article, .team-summary > article):hover::after { opacity: 1; }
+    :is(.module-tile, .billing-plan, .marketing-feature-card, .pricing-grid article):hover { transform: perspective(900px) translateY(-7px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .22s; }
+    :is(.hero-stat, .admin-metric):hover { transform: perspective(700px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .22s; }
+    :is(.module-add, .hero-primary, .marketing-nav-cta, .welcome-cta, .life-ai-button, .account-primary) { translate: var(--tx, 0) var(--ty, 0); }
+    .module-tile:hover h3, .quick-grid > a:hover strong, .record-card:hover h3, .plan-card:hover h3, .project-card:hover h2, .task-board-card:hover h3 { color: var(--ui-accent); }
+    :is(.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .quick-grid > a) :is(h2, h3, strong) { transition: color .25s; }
+    .quick-grid > a > svg { transition: transform .3s var(--glide); }
+    .quick-grid > a:hover > svg { transform: translateX(-6px); }
+    html[dir="ltr"] .quick-grid > a > svg { transform: scaleX(-1); }
+    html[dir="ltr"] .quick-grid > a:hover > svg { transform: translateX(6px) scaleX(-1); }
+    .life-brand-mark, .marketing-brand > span { transition: transform .6s var(--spring); }
+    .life-brand:hover .life-brand-mark, .marketing-brand:hover > span { transform: rotate(180deg) scale(1.06); }
+    .life-profile-link .life-avatar { transition: transform .35s var(--spring), box-shadow .3s; }
+    .life-profile-link:hover .life-avatar { transform: scale(1.12); box-shadow: 0 0 0 3px light-dark(rgba(99, 102, 241, .2), rgba(129, 140, 248, .3)); }
+}
+:is(.module-add, .hero-primary, .marketing-nav-cta, .welcome-cta, .life-ai-button, .account-primary) { transition: color .22s, background-color .22s, box-shadow .3s var(--glide), filter .3s, opacity .22s, transform .3s var(--glide), translate .25s var(--glide); }
+
+/* Loading */
+.skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; padding: 14px 0; }
+.skeleton-card { display: flex; flex-direction: column; gap: 12px; min-height: 150px; padding: 18px; border: 1px solid var(--ui-line); border-radius: 13px; background: var(--ui-surface); animation: card-in .5s var(--glide) backwards; }
+.skeleton-card i { height: 11px; border-radius: 6px; background: linear-gradient(90deg, light-dark(#eef1f6, #262f43) 30%, light-dark(#f8fafc, #35405a) 50%, light-dark(#eef1f6, #262f43) 70%) 0 0 / 300% 100%; animation: shimmer 1.5s linear infinite; }
+.skeleton-card i:nth-child(1) { width: 38%; } .skeleton-card i:nth-child(2) { width: 78%; height: 15px; } .skeleton-card i:nth-child(3) { width: 92%; } .skeleton-card i:nth-child(4) { width: 55%; margin-top: auto; }
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -150% 0; } }

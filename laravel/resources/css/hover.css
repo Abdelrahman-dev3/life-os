@@ -1,0 +1,48 @@
+/* One hover language for the whole app. Movement only where a real pointer hovers; reduced motion is handled in motion.css. */
+:where(a, button, select, input, textarea, summary, label) { transition: color .22s var(--life-ease-out), background-color .22s var(--life-ease-out), border-color .22s var(--life-ease-out), box-shadow .22s var(--life-ease-out), opacity .22s var(--life-ease-out), transform .22s var(--life-ease-out); }
+:where(a, button) :where(svg) { transition: transform .28s var(--life-ease-out); }
+button:not(:disabled), select, summary, .module-tile, .private-toggle, .privacy-toggle { cursor: pointer; }
+:is(a, button):focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+
+.module-tile, .record-card, .plan-card, .project-card, .task-board-card, .hero-stat, .task-stat, .module-stat, .plan-report-card, .project-metric, .analytics-area, .analytics-panel, .team-summary > article, .billing-plan, .privacy-panel, .admin-metric, .marketing-feature-card, .pricing-grid article, .quick-grid > a, .notification-item, .team-members > article, .shared-record-list > article {
+    transition: transform .3s var(--life-ease-out), box-shadow .3s var(--life-ease-out), border-color .3s var(--life-ease-out), background-color .3s var(--life-ease-out), opacity .3s var(--life-ease-out);
+}
+.tile-icon, .quick-icon, .module-stat-icon, .panel-icon, .summary-icon, .plan-icon, .hero-stat > span, .marketing-feature-card > span, .admin-metric > span { transition: transform .35s var(--life-ease-out), box-shadow .35s var(--life-ease-out); }
+.progress-track > span { transition: width .6s var(--life-ease-out), filter .3s; }
+
+@media (hover: hover) and (pointer: fine) {
+    .module-tile:hover, .marketing-feature-card:hover, .pricing-grid article:hover, .billing-plan:hover { transform: translateY(-6px); border-color: light-dark(#c7d2fe, #4c5690); box-shadow: 0 20px 40px light-dark(rgba(79, 70, 229, .14), rgba(0, 0, 0, .45)); }
+    .record-card:hover, .plan-card:hover, .project-card:hover, .task-board-card:hover:not(.dragging), .hero-stat:hover, .task-stat:hover, .module-stat:hover, .plan-report-card:hover, .project-metric:hover, .analytics-area:hover, .analytics-panel:hover, .team-summary > article:hover, .privacy-panel:hover, .admin-metric:hover, .quick-grid > a:hover { transform: translateY(-3px); border-color: light-dark(#c7d2fe, #4c5690); box-shadow: 0 12px 26px light-dark(rgba(79, 70, 229, .1), rgba(0, 0, 0, .4)); }
+    .team-members > article:hover, .shared-record-list > article:hover, .notification-item:hover { background-color: var(--ui-accent-soft); }
+
+    .module-tile:hover .tile-icon, .quick-grid > a:hover .quick-icon, .hero-stat:hover > span, .module-stat:hover .module-stat-icon, .analytics-panel:hover .panel-icon, .team-summary > article:hover .summary-icon, .billing-plan:hover .plan-icon, .marketing-feature-card:hover > span, .admin-metric:hover > span { transform: scale(1.1) rotate(-5deg); }
+    :is(.module-tile, .record-card, .plan-card, .project-card, .analytics-area):hover .progress-track > span { filter: brightness(1.12) saturate(1.15); }
+
+    .life-nav-link:hover { transform: translateX(-4px); }
+    html[dir="ltr"] .life-nav-link:hover { transform: translateX(4px); }
+    .life-nav-link:hover svg { transform: scale(1.15); }
+    .life-icon-button:hover svg, .life-menu-button:hover svg { transform: scale(1.14) rotate(-6deg); }
+    .notification-trigger:hover svg { animation: bell-ring .6s var(--life-ease-out); }
+    .life-command:hover, .life-icon-button:hover, .life-menu-button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px light-dark(rgba(79, 70, 229, .12), rgba(0, 0, 0, .4)); }
+
+    :is(.module-add, .welcome-cta, .hero-primary, .marketing-nav-cta, .entry-submit, .account-primary, .life-signin, .pwa-primary, .analytics-export, .billing-plan button, .pricing-grid button, .team-hero button):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 26px light-dark(rgba(79, 70, 229, .3), rgba(79, 70, 229, .45)); filter: brightness(1.06); }
+    :is(.hero-primary, .marketing-final button, .account-primary):hover svg { transform: translateX(-4px); }
+    html[dir="ltr"] :is(.hero-primary, .marketing-final button, .account-primary) svg { transform: scaleX(-1); }
+    html[dir="ltr"] :is(.hero-primary, .marketing-final button, .account-primary):hover svg { transform: translateX(4px) scaleX(-1); }
+    .module-add:hover svg { transform: rotate(90deg); }
+    .life-ai-button:hover { transform: translateY(-3px) scale(1.03); }
+    .life-ai-button:hover svg { transform: rotate(-10deg) scale(1.15); }
+
+    :is(.module-tabs, .module-category-tabs, .analytics-module-filter, .assistant-examples, .language-switcher) button:hover:not(.active) { transform: translateY(-1px); color: var(--ui-accent); border-color: light-dark(#c7d2fe, #4c5690); }
+    :is(.record-card, .task-board-card) footer button:hover, .plan-card-actions button:hover, .invite-actions button:hover { transform: translateY(-1px); color: var(--ui-accent); }
+    :is(.record-card, .task-board-card) footer button.danger:hover, .plan-delete:hover, .invite-actions .danger:hover { color: light-dark(#e11d48, #fb7185); }
+    .task-check:hover { transform: scale(1.12); }
+    :is(.record-controls, .form-field, .analytics-filter-grid) :is(select, input, textarea):hover { border-color: light-dark(#b9c2f7, #5a66a8); }
+    .marketing-nav nav a, .auth-links :is(a, button) { background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1.5px no-repeat; transition: background-size .3s var(--life-ease-out), color .22s; }
+    .marketing-nav nav a:hover, .auth-links :is(a, button):hover { background-size: 100% 1.5px; }
+    .hero-secondary:hover span { transform: scale(1.12); }
+    .hero-secondary span { transition: transform .3s var(--life-ease-out); }
+}
+
+:is(button, .module-tile, .quick-grid > a, .life-nav-link):active:not(:disabled) { transform: scale(.97); transition-duration: .08s; }
+@keyframes bell-ring { 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }

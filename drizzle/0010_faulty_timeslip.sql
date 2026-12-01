@@ -1,0 +1,2 @@
+ALTER TABLE `userExampleStates` MODIFY COLUMN `module` enum('planning','religion','health','learning','culture','relationships','projects','finance','volunteer','journal','ideas','articles','achievements','legacy','tasks') NOT NULL;--> statement-breakpoint
+ALTER TABLE `tasks` ADD `exampleSourceId` varchar(220);

@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1787593504915,
+      "tag": "0000_striped_mojo",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1787593659374,
+      "tag": "0001_first_iceman",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1787595677223,
+      "tag": "0002_slimy_rockslide",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1787598431316,
+      "tag": "0003_brown_wiccan",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1787603419483,
+      "tag": "0004_cute_james_howlett",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1787633848310,
+      "tag": "0005_overjoyed_lady_mastermind",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1787634693536,
+      "tag": "0006_wild_triton",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1787635379238,
+      "tag": "0007_round_silver_samurai",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1787639707566,
+      "tag": "0008_spooky_squadron_sinister",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1787643871656,
+      "tag": "0009_bitter_the_captain",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1787644389695,
+      "tag": "0010_faulty_timeslip",
+      "breakpoints": true
+    }
+  ]
+}

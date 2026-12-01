@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#5b45e8" />
+    <title>LIFE OS — أنت غير متصل</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(circle at top, #ecebff, #f8f9ff 58%); color: #17213b; }
+      main { width: min(420px, calc(100% - 48px)); padding: 40px 32px; text-align: center; background: rgba(255,255,255,.86); border: 1px solid #e5e7f8; border-radius: 28px; box-shadow: 0 20px 60px rgba(72, 59, 170, .12); }
+      .mark { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 20px; border-radius: 18px; background: linear-gradient(135deg, #5b45e8, #9b55d4); color: white; font-weight: 800; }
+      h1 { margin: 0 0 10px; font-size: 24px; } p { margin: 0; line-height: 1.8; color: #667085; }
+      .retry { display: inline-block; text-decoration: none; margin-top: 24px; border: 0; border-radius: 12px; padding: 12px 18px; color: white; background: #5b45e8; font: inherit; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { body { background: #101726; color: #e6ebf5; } main { background: #1b2334; border-color: #323c54; } p { color: #a3aec4; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark">IO</div>
+      <h1>أنت غير متصل الآن</h1>
+      <p>تحقّق من اتصالك بالإنترنت ثم أعد المحاولة. ستبقى الصفحات التي زرتها متاحة عندما تكون مخزنة بأمان.</p>
+      <a class="retry" href="">إعادة المحاولة</a>
+    </main>
+  </body>
+</html>

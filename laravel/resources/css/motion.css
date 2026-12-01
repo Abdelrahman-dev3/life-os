@@ -1,0 +1,18 @@
+:root { --life-ease-out: cubic-bezier(.23, 1, .32, 1); --life-ease-in-out: cubic-bezier(.77, 0, .175, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-main > *, .marketing-hero > *, .marketing-section > * { animation: life-rise .52s var(--life-ease-out) backwards; }
+  .admin-main > *:nth-child(2), .marketing-hero > *:nth-child(2) { animation-delay: .055s; }
+  .life-nav-link, .life-profile-link, .quick-grid > a, .module-tile, .record-card, .task-row, .task-stat, .hero-stat, .admin-metric, .marketing-feature-card, .pricing-grid article { transition: transform .2s var(--life-ease-out), box-shadow .2s var(--life-ease-out), border-color .2s var(--life-ease-out), background-color .2s var(--life-ease-out), color .2s var(--life-ease-out); }
+  .life-nav-link:hover svg, .life-profile-link:hover svg { transform: translateX(-2px); }
+  .task-row:hover { transform: translateX(-3px); background: linear-gradient(90deg, rgba(79,70,229,.04), transparent 72%); }
+  .task-check.checked svg { animation: life-check .24s var(--life-ease-out) both; }
+  .module-add, .welcome-cta, .marketing-nav-cta, .hero-primary { overflow: hidden; isolation: isolate; }
+  .module-add::after, .welcome-cta::after, .marketing-nav-cta::after, .hero-primary::after { content: ""; position: absolute; inset: -2px; z-index: -1; background: linear-gradient(105deg, transparent 22%, rgba(255,255,255,.36) 47%, transparent 72%); transform: translateX(110%); transition: transform .46s var(--life-ease-out); }
+  .module-add:hover::after, .welcome-cta:hover::after, .marketing-nav-cta:hover::after, .hero-primary:hover::after { transform: translateX(-110%); }
+  .task-sync-notice { animation: life-rise .28s var(--life-ease-out) both; }
+}
+
+@keyframes life-rise { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes life-check { from { opacity: .35; transform: scale(.72) rotate(-9deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

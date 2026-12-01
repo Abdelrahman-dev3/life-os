@@ -1,0 +1,22 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { color-scheme: light; --fs: 1.14; --fs-heading: 1.06; --ui-accent: light-dark(#4f46e5, #a5b4fc); --ui-accent-soft: light-dark(#eef2ff, #262d52); --ui-surface: light-dark(#ffffff, #1b2334); --ui-line: light-dark(#e6eaf2, #323c54); --ui-muted: light-dark(#64748b, #a3aec4); }
+:root.dark { color-scheme: dark; }
+:root[data-font-size="sm"] { --fs: 1; --fs-heading: 1; }
+:root[data-font-size="lg"] { --fs: 1.32; --fs-heading: 1.14; }
+
+.appearance-wrap { position: relative; }
+.appearance-menu { position: absolute; z-index: 60; top: calc(100% + 8px); inset-inline-end: 0; width: min(280px, calc(100vw - 32px)); padding: 14px; border: 1px solid var(--ui-line); border-radius: 14px; background: var(--ui-surface); box-shadow: 0 18px 46px light-dark(rgba(23, 32, 51, .16), rgba(0, 0, 0, .5)); }
+.appearance-controls { display: flex; flex-direction: column; gap: 14px; text-align: start; }
+.appearance-label { display: block; margin-bottom: 7px; color: var(--ui-muted); font-size: calc(10px * var(--fs)); font-weight: 600; }
+.appearance-segment { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: light-dark(#f1f5f9, #131a29); }
+.appearance-segment button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 52px; padding: 7px 4px; border-radius: 9px; color: var(--ui-muted); font-size: calc(10px * var(--fs)); cursor: pointer; }
+.appearance-segment button:hover { color: var(--ui-accent); }
+.appearance-segment button.active { background: var(--ui-surface); color: var(--ui-accent); font-weight: 600; box-shadow: 0 2px 8px light-dark(rgba(23, 32, 51, .1), rgba(0, 0, 0, .4)); }
+.appearance-glyph { line-height: 1; } .appearance-glyph.sm { font-size: 13px; } .appearance-glyph.md { font-size: 17px; } .appearance-glyph.lg { font-size: 22px; }
+.appearance-panel { max-width: 420px; }
+.floating-appearance { position: absolute; z-index: 5; top: 18px; inset-inline-end: 18px; }
+.pop-enter-active, .pop-leave-active { transition: opacity .18s var(--life-ease-out), transform .18s var(--life-ease-out); transform-origin: top; }
+.pop-enter-from, .pop-leave-to { opacity: 0; transform: translateY(-6px) scale(.97); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+@media (max-width: 640px) { .appearance-menu, .notification-wrap > .notification-menu { position: fixed; top: 70px; inset-inline: 16px; width: auto; } }

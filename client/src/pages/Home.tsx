@@ -1,0 +1,24 @@
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
+import { Button } from "@/components/ui/button";
+import { LIFE_MODULES } from "@/lib/lifeModules";
+import { trpc } from "@/lib/trpc";
+import WeeklyReviewCard from "@/components/WeeklyReviewCard";
+import { Award, BookOpen, CheckSquare2, ChevronLeft, Circle, Flame, HandHeart, HeartPulse, Lightbulb, ListTodo, Moon, PenLine, Plus, Sparkles, Target, Trophy } from "lucide-react";
+import { Link } from "wouter";
+
+const moduleIcons = [Target, Moon, HeartPulse, BookOpen, Sparkles, HandHeart, Target, Sparkles, HandHeart, PenLine, Lightbulb, PenLine, Trophy, Award];
+
+export default function Home() {
+  const { user, isAuthenticated } = useAuth();
+  const summary = trpc.life.summary.useQuery(undefined, { enabled: isAuthenticated });
+  const dashboard = trpc.dashboard.get.useQuery(undefined, { enabled: isAuthenticated });
+  const values = summary.data ?? {};
+  const tasks = dashboard.data?.tasks ?? [];
+  const taskDone = tasks.filter(task => task.completed).length;
+  const completeRecords = Object.values(values).reduce((sum, item) => sum + item.completed, 0);
+  const recordCount = Object.values(values).reduce((sum, item) => sum + item.count, 0);
+  const lifeScore = recordCount ? Math.round(Object.values(values).reduce((sum, item) => sum + item.averageProgress, 0) / recordCount) : 0;
+  return <div className="home-page"><section className="welcome"><span className="page-kicker"><Sparkles size={14} /> نظام إدارة حياة ذكي</span><h1>مرحبًا بك في <span>LIFE OS</span></h1><p>{user?.name ? `${user.name}، هذه مساحتك لتدير تفاصيل يومك وأهدافك الكبيرة.` : "نظامك الشخصي لإدارة كل جانب من حياتك — من المهام اليومية إلى الأهداف الكبيرة."}</p>{!isAuthenticated && <Button onClick={() => startLogin()} className="welcome-cta">أنشئ مساحتك الخاصة <ChevronLeft size={15} /></Button>}</section><section className="hero-stats"><HeroStat icon={Sparkles} value={lifeScore} label="مؤشر الحياة" detail="تقدمك الكلي" tone="blue" /><HeroStat icon={CheckSquare2} value={taskDone} label="مهام مكتملة" detail={`من ${tasks.length} مهام حديثة`} tone="green" /><HeroStat icon={Flame} value={recordCount} label="سجلات شخصية" detail="ضمن كل مساحاتك" tone="amber" /><HeroStat icon={Trophy} value={completeRecords} label="إنجازات مسجلة" detail="محطات مكتملة" tone="purple" /></section>{isAuthenticated && <WeeklyReviewCard completedTasks={taskDone} totalTasks={tasks.length} />}<section className="home-section-head"><div><h2>مساحاتي</h2><p>اختر المساحة التي تريد إدارتها اليوم.</p></div><span>{LIFE_MODULES.length + 1} مساحة</span></section><section className="modules-grid"><Link href="/tasks" className="module-tile tasks"><span className="tile-icon"><ListTodo size={21} /></span><h3>مهامي</h3><p>إدارة الأفعال اليومية</p><div><span>التقدم</span><b>{tasks.length ? Math.round((taskDone / tasks.length) * 100) : 0}%</b></div><div className="progress-track"><span style={{ width: `${tasks.length ? (taskDone / tasks.length) * 100 : 0}%` }} /></div></Link>{LIFE_MODULES.map((module, index) => { const Icon = moduleIcons[index]; const item = values[module.key]; const progress = item?.count ? Math.round(item.averageProgress / item.count) : 0; return <Link key={module.key} href={module.path} className={`module-tile ${module.accent}`}><span className="tile-icon"><Icon size={21} /></span><h3>{module.label}</h3><p>{module.description}</p><div><span>التقدم</span><b>{progress}%</b></div><div className="progress-track"><span style={{ width: `${progress}%` }} /></div></Link>; })}</section><section className="quick-section"><div className="home-section-head"><div><h2>إجراءات سريعة</h2><p>ابدأ يومك بخطوة واحدة واضحة.</p></div></div><div className="quick-grid"><Link href="/tasks"><span className="quick-icon"><ListTodo size={19} /></span><div><strong>مهام اليوم</strong><small>{tasks.length ? `${tasks.length - taskDone} مهام تحتاج انتباهك` : "أضف أول أولوية لليوم"}</small></div><ChevronLeft size={16} /></Link><Link href="/religion"><span className="quick-icon amber"><Moon size={19} /></span><div><strong>متابعة روحية</strong><small>سجّل ما ترغب به بخصوصية</small></div><ChevronLeft size={16} /></Link><Link href="/journal"><span className="quick-icon pink"><PenLine size={19} /></span><div><strong>اكتب يومياتك</strong><small>دوّن فكرة أو لحظة امتنان</small></div><ChevronLeft size={16} /></Link></div></section><section className="home-quote"><span>“</span><blockquote>النجاح هو مجموع الجهود الصغيرة المتكررة يومًا بعد يوم.</blockquote><p>— روبرت كولير</p></section></div>;
+}
+function HeroStat({ icon: Icon, value, label, detail, tone }: { icon: typeof Sparkles; value: number; label: string; detail: string; tone: string }) { return <article className={`hero-stat ${tone}`}><span><Icon size={17} /></span><div><small>{label}</small><strong>{value}</strong><p>{detail}</p></div></article>; }

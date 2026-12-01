@@ -1,0 +1,142 @@
+# Project TODO
+
+- [x] Create a responsive LIFE OS dashboard shell with a polished navigation experience.
+- [x] Establish a refined visual system with elegant typography, layered surfaces, and accessible color contrast.
+- [x] Add user-specific database tables for tasks, planning goals, and life-area progress records.
+- [x] Implement typed server procedures for secure user-scoped dashboard retrieval, task updates, and goal updates.
+- [x] Build the daily priorities task module with creation, organization, completion, and progress feedback.
+- [x] Build the planning module with goal progress tracking and concise milestone summaries.
+- [x] Add health, spirituality, finances, and learning overview cards with progress indicators and recent activity.
+- [x] Add quick-action controls for creating a task, a goal, and an activity update.
+- [x] Add empty, loading, and error states that preserve a clear and elegant experience.
+- [x] Write and run Vitest coverage for the new dashboard business logic.
+- [x] Verify desktop and mobile layouts visually and resolve any UI issues.
+- [x] Audit the supplied reference website across its public pages, screens, responsive layouts, and interactive patterns.
+- [x] Document and implement the reference-inspired navigation, dashboard information architecture, and user flows.
+- [x] Rebuild and extend the LIFE OS visual design system to reflect the verified reference experience while preserving original branding.
+- [x] Add any missing secure user-specific data models and procedures required by the verified reference features.
+- [x] Test reference-inspired flows, responsive behavior, and persistence before delivering the upgraded project.
+- [x] Populate all LIFE OS modules with cohesive user-specific demonstration data for dashboard, analytics, and record views.
+- [x] Add reusable Arabic filters for search, status, priority, date period, and custom date range across all records.
+- [x] Add reusable Arabic sorting controls for newest, oldest, progress, priority, title, and amount where available.
+- [x] Validate responsive filtering and sorting controls in tasks and extended LIFE OS modules.
+- [x] Add shared Arabic text search to the task filtering controls and revalidate responsive behavior.
+- [x] Define the SaaS marketing narrative, product positioning, role boundaries, and key conversion paths.
+- [x] Build a premium animated Arabic marketing website for LIFE OS with product, workflow, and conversion sections.
+- [x] Separate the public marketing site from the authenticated LIFE OS user workspace.
+- [x] Build a secure administrator dashboard with platform metrics, user overview, and operational insights.
+- [x] Add and test role-aware navigation so regular users cannot access administrator routes.
+- [x] Verify SaaS marketing, user workspace, and administrator dashboard responsiveness and interactions.
+- [x] Replace placeholder administrator navigation with operational sections or clear coming-soon states.
+- [x] Execute and verify administrator access-control tests for regular-user rejection and administrator access.
+- [x] Verify the marketing site and administrator dashboard on mobile and validate key navigation actions.
+- [x] Add a positive automated test proving an administrator can retrieve the protected platform overview.
+- [x] Validate and document the main SaaS navigation and administrator section interactions before delivery.
+- [x] Define Arabic subscription tiers, team roles, invitation permissions, and milestone-notification behavior.
+- [x] Defer real Stripe checkout and customer-portal configuration because the user selected the clearly labeled demo subscription mode.
+- [x] Add secure workspace, membership, invitation, and subscription data models with role-limited procedures.
+- [x] Build account access CTAs for secure registration and sign-in via the existing OAuth flow.
+- [x] Build team invitation and role-management controls in the user workspace.
+- [x] Add subscription management and checkout entry points with a clear pricing page.
+- [x] Add accessible interactive notifications and completion animations for tasks and subscription changes.
+- [x] Test payment entry, invitations, roles, access control, and responsive interaction states.
+- [x] Add protected subscription read and checkout-preparation procedures with an explicit Stripe-not-configured state.
+- [x] Add subscription-state feedback to the billing experience, including a visible blocked checkout state until Stripe is configured.
+- [x] Extend automated coverage for team-role restrictions and subscription procedures.
+- [x] Confirm that automatic Stripe test-mode provisioning is unavailable for this region and switch to the explicit in-app demo subscription mode.
+- [x] Verify the direct administrator route and provide the user with its URL.
+- [x] Add automated tests proving non-manager team members cannot invite, update roles, or revoke invitations.
+- [x] Verify and document invite creation, role change, and blocked billing-plan interactions in the user interface.
+- [x] Add direct action-level authorization tests for invitation creation, role updates, and invitation revocation.
+- [x] Add targeted tests for the UI-facing blocked Stripe checkout response and record the interaction limitation.
+- [x] Add direct tRPC procedure coverage for invitation creation, role updates, and invitation revocation.
+- [x] Extract and test the blocked paid-plan presentation state used by the billing interface.
+- [x] Define a clearly labeled demo subscription mode that never initiates real payment processing.
+- [x] Add secure user-owned demo plan transitions and plan-change feedback for testing.
+- [x] Test the demo subscription flow and document how to return to the free plan.
+- [x] Define audit event types and retained metadata for subscription, invitation, and team-role changes.
+- [x] Add a secure persisted audit-log data model and write audit events from the relevant server actions.
+- [x] Add an administrator-only audit-log view with readable event details.
+- [x] Test audit-event persistence paths and ensure non-administrators cannot retrieve platform audit data.
+- [x] Add automated persistence-path tests for audit events created by plan, invitation, and role changes.
+- [x] Add mocked database persistence tests that verify real audit-enabled actions insert audit records.
+- [x] Add action-level audit-write coverage for demo plan, invitation, role, revocation, and acceptance paths through the recorder functions invoked by the production actions.
+- [x] Create a LIFE OS QA matrix covering public marketing, account access, workspace modules, teams, subscriptions, administration, and audit logging.
+- [x] Discover and test all registered LIFE OS routes for loadability, direct-navigation protection, and broken-route handling.
+- [x] Verify key LIFE OS workflows: account access, tasks, filters, team roles, demo subscriptions, and audit visibility.
+- [x] Verify responsive layouts across selected mobile, tablet, and desktop breakpoints and address material defects.
+- [x] Document remaining production-readiness gaps and prioritize concrete follow-up development work.
+- [x] Exercise the dedicated invitation and 404 routes and record valid or invalid access behavior.
+- [x] Execute and document the available account access, task, filter, team, demo-subscription, and audit interaction paths.
+- [x] Define LIFE OS PWA cache boundaries, offline behavior, update handling, and installability acceptance criteria.
+- [x] Add an installable web manifest, branded icons, and application metadata for LIFE OS.
+- [x] Add a service worker with safe static-asset caching, network-first navigation, and offline fallback behavior.
+- [x] Add a user-facing PWA install prompt and update-available feedback with accessible controls.
+- [x] Validate the PWA files, service-worker registration, responsive UI, and current QA safeguards.
+- [x] Verify PWA install, update, and offline feedback at mobile and tablet breakpoints without overlap or overflow.
+- [x] Exercise and document the offline fallback and the visible PWA status feedback in browser QA.
+- [x] Verify the PWA update and offline banners at mobile and tablet breakpoints with the development-only preview harness.
+- [x] Localize the not-found route into Arabic with an RTL-consistent recovery action.
+- [x] Analyze the Arabic typeface used by the supplied reference site and apply an equivalent licensed web font across LIFE OS.
+- [x] Add polished RTL-aware interaction motion and reduced-motion safeguards across key LIFE OS controls and surfaces.
+- [x] Add safe automatic retry of deferred task-status updates after the PWA regains connectivity, without caching or replaying sensitive requests indiscriminately.
+- [x] Test Arabic typography, responsive motion, and reconnect synchronization on supported LIFE OS workflows.
+- [x] Revalidate the Lama Sans typography and RTL motion at the tablet breakpoint and record the result.
+- [ ] Exercise a signed-in deferred task-status update through reconnect and record the automatic resend outcome.
+- [x] Audit LIFE OS product completeness, onboarding, workflow clarity, and bilingual user experience against professional SaaS expectations.
+- [x] Audit LIFE OS architecture, tenant isolation, security, privacy, reliability, analytics, billing readiness, and operating model.
+- [x] Produce and prioritize a practical SaaS maturity roadmap with owners, dependencies, acceptance criteria, and phased delivery.
+- [x] Define and implement an explicit personal-versus-workspace data visibility model for LIFE OS records.
+- [x] Add server-enforced workspace membership, resource authorization, and plan entitlement foundations.
+- [x] Add privacy controls for personal data export, account deletion requests, retention disclosure, and consent preferences.
+- [x] Add structured operational events, SLO-ready health signals, incident runbook documentation, and lifecycle analytics foundations.
+- [x] Build guided onboarding, first-value activation, and weekly-review user-retention experiences.
+- [x] Add a permission-aware team collaboration foundation for shared work records and activity visibility.
+- [x] Strengthen internationalization with typed, maintainable message keys and locale-aware date/number formatting.
+- [x] Add security-hardening documentation and automated coverage for authorization, entitlement, and privacy paths.
+- [x] Prepare real billing integration requirements and webhook contract documentation without enabling payment collection until eligible keys are supplied.
+- [x] Validate all implemented SaaS maturity flows, tests, responsive UI states, and upgrade documentation.
+- [x] Add a team-visible shared activity history for workspace-record creation and status changes with role-safe visibility.
+- [x] Add automated coverage for shared-workspace authorization, plan entitlement denial, privacy preferences, export, and deletion-request paths.
+- [x] Re-run browser and responsive QA for the new Team, Profile, Home, privacy, and onboarding states before final validation.
+- [ ] Verify authenticated Home onboarding and weekly review, Profile privacy controls, and Team activity at desktop and mobile breakpoints.
+- [ ] Exercise authenticated privacy loading, empty, and error states and document the observed behavior.
+- [x] Add a secure in-product support-request foundation with user submission and administrator-only operational visibility.
+- [x] Diagnose and repair global LIFE OS search so result discovery and navigation work reliably.
+- [x] Introduce a reusable English/Arabic language foundation with persisted selection and correct LTR/RTL document direction.
+- [x] Translate public, workspace, team, billing, account, invitation, administrator, PWA, and error experiences into English.
+- [x] Add an accessible language switcher and validate the Arabic and English responsive interfaces.
+- [x] Test global search, filtered record search, and bilingual navigation across key LIFE OS routes.
+- [x] Revalidate English coverage across marketing, account, invitation, team, billing, administrator, PWA, and error routes after the final dictionary updates.
+- [x] Validate the Arabic and English interfaces at mobile and tablet breakpoints and record the result.
+- [x] Exercise record-level search and filters in tasks and a life module in both languages with verifiable results.
+- [x] Add explicit user and administrator support-list error states with a retry action.
+- [x] Add pending, success, and error feedback for administrator support-status updates.
+- [x] Re-run support-path automated and guest QA after UI error-handling updates; retain authenticated support QA as blocked until login access is available.
+- [x] Re-check the protected `/admin` guest entry route after support error-handling updates.
+- [x] Add a user-scoped notification center with read state, lifecycle alerts, and safe triggers across LIFE OS modules.
+- [x] Add a privacy-preserving voice command assistant that converts approved spoken or typed commands into validated LIFE OS actions.
+- [x] Reposition the AR/EN selector into the application header so it does not overlay or obscure page controls.
+- [x] Expand analytics to cover all life areas with unified filters, date periods, sorting, and PDF report export.
+- [x] Rebuild the tasks workspace as a drag-and-drop board with New, In Progress, Review, and Completed columns across all life areas.
+- [x] Add weekly, monthly, yearly, 3-year, 5-year, and 10-year planning horizons with goals, progress tracking, and plan reports.
+- [x] Expand the religious module with Salati, Adhkar, Quran, Ramadan, and Zakat categories plus daily and weekly completion tracking.
+- [x] Expand the health module with Exercise, Sleep, and Nutrition categories plus daily, weekly, and monthly tracking.
+- [x] Add appropriate categories, periods, filters, and completion tracking to every remaining LIFE OS module.
+- [x] Upgrade projects with Odoo-inspired project-management capabilities while retaining private user ownership and workspace boundaries.
+- [x] Rename Digital Legacy to Wasiyyati in Arabic and the corresponding English UI label without changing existing data ownership.
+- [x] Generate and download a real PDF analytics report from the current filtered data rather than relying on browser print.
+- [ ] Verify authenticated notification reads, voice-command confirmation, drag-and-drop persistence, PDF output, planning goals, project milestones, and category completion on desktop and mobile.
+- [x] Define a privacy-safe, editable example-library model for a full-time employee with a $2,000 monthly salary.
+- [x] Create three realistic editable examples for every LIFE OS main area and each configured subcategory.
+- [x] Add an in-product example library that lets a signed-in user copy an example into their own records without sharing seeded content across accounts.
+- [ ] Test example visibility, copy behavior, and responsive presentation while retaining authenticated end-to-end QA as a separate requirement.
+- [x] Replace the separate example-library presentation with direct user-owned example records inside the relevant LIFE OS sections.
+- [x] Add a user-controlled one-time creation flow for all direct examples, with clear progress and failure feedback.
+- [x] Preserve direct edit and per-record delete controls, plus an optional bulk removal action for all user-owned examples.
+- [ ] Verify direct examples do not create duplicate records and remain isolated to the signed-in user.
+- [x] Add three direct, editable cross-area examples to the unified tasks board with safe bulk removal support.
+- [x] Add direct title and description editing controls for example plans and projects, matching the edit capability already available for records and tasks.
+- [ ] Add owner-scoped per-item delete controls for plans and projects, including their direct examples.
+- [ ] Verify authenticated direct examples in plans and projects can be edited or individually deleted without affecting user-created records.
+- [ ] Verify authenticated seeding of direct examples into every relevant section, including plans and projects.

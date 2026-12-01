@@ -1,0 +1,33 @@
+.module-tools { flex-direction: column; align-items: stretch; }
+.module-tools-top { display: flex; align-items: center; justify-content: space-between; gap: 13px; }
+.record-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border: 1px solid light-dark(#edf0f5,#353d4a); border-radius: 10px; background: light-dark(#fafbfe,#111622); }
+.record-controls-main, .record-controls-sort { display: flex; align-items: center; gap: 7px; }
+.record-controls-label, .record-controls-sort > span { display: flex; align-items: center; gap: 4px; color: light-dark(#65728a,#a7b1c4); font-size: calc(8px * var(--fs)); font-weight: 700; white-space: nowrap; }
+.record-controls select { height: 30px; max-width: 132px; padding: 0 8px; border: 1px solid light-dark(#e1e6ef,#39414e); border-radius: 7px; background: light-dark(#fff,#1b202e); color: light-dark(#68758a,#a5b0c3); font-size: calc(8px * var(--fs)); outline: 0; }
+.record-control-search { display: flex; align-items: center; gap: 5px; height: 30px; min-width: 148px; padding: 0 8px; border: 1px solid light-dark(#e1e6ef,#39414e); border-radius: 7px; background: light-dark(#fff,#1b202e); color: light-dark(#98a3b5,#919cae); }
+.record-control-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: light-dark(#68758a,#a5b0c3); font-size: calc(8px * var(--fs)); }
+.record-controls select:focus { border-color: #a5b4fc; }
+.record-reset { display: flex; align-items: center; gap: 3px; height: 30px; padding: 0 8px; border: 1px solid light-dark(#dddff9,#3e3f5a); border-radius: 7px; background: light-dark(#f3f4ff,#282939); color: light-dark(#5b63ce,#9eacff); font-size: calc(8px * var(--fs)); }
+.record-date-range { display: flex; align-items: center; gap: 7px; width: 100%; padding-top: 8px; border-top: 1px dashed light-dark(#e1e5ee,#3b414f); color: light-dark(#778397,#9faabd); }
+.record-date-range label { display: flex; align-items: center; gap: 5px; font-size: calc(8px * var(--fs)); }
+.record-date-range input { height: 29px; padding: 0 7px; border: 1px solid light-dark(#e1e6ef,#39414e); border-radius: 6px; background: light-dark(#fff,#1b202e); color: light-dark(#68758a,#a5b0c3); font: calc(8px * var(--fs)) var(--font-sans); outline: 0; }
+.task-filters { display: block; padding-bottom: 14px; border-bottom: 1px solid light-dark(#edf0f5,#353d4a); }
+.task-filters .record-controls { border: 0; border-radius: 0; background: transparent; padding: 0; }
+
+@media (max-width: 760px) {
+  .module-tools-top { align-items: stretch; flex-direction: column; }
+  .record-controls-main, .record-controls-sort { flex-wrap: wrap; }
+  .record-controls-label { width: 100%; }
+}
+
+@media (max-width: 510px) {
+  .record-controls { align-items: stretch; }
+  .record-controls-main, .record-controls-sort { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-controls-label, .record-controls-sort > span { grid-column: 1 / -1; }
+  .record-controls select { max-width: none; width: 100%; }
+  .record-control-search { grid-column: 1 / -1; min-width: 0; }
+  .record-reset { justify-content: center; }
+  .record-date-range { display: grid; grid-template-columns: auto 1fr; }
+  .record-date-range label { justify-content: space-between; }
+  .record-date-range label:last-child { grid-column: 1 / -1; }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "LIFE OS — نظامك الشخصي",
+  "short_name": "LIFE OS",
+  "description": "مساحة شخصية ذكية لتنظيم المهام والحياة والتقدم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f9ff",
+  "theme_color": "#5b45e8",
+  "icons": [
+    {
+      "src": "/manus-storage/life-os-pwa-icon_803a73c9.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مهامي",
+      "short_name": "المهام",
+      "url": "/tasks",
+      "icons": [{ "src": "/manus-storage/life-os-pwa-icon_803a73c9.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "لوحة القيادة",
+      "short_name": "الرئيسية",
+      "url": "/app",
+      "icons": [{ "src": "/manus-storage/life-os-pwa-icon_803a73c9.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}
