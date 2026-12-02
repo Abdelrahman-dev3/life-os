@@ -43,6 +43,21 @@ return [
 
     'billing' => [
         'demo' => (bool) env('BILLING_DEMO', true),
+        'urway' => [
+            'enabled' => (bool) env('URWAY_ENABLED', false),
+            'terminal_id' => env('URWAY_TERMINAL_ID'),
+            'password' => env('URWAY_PASSWORD'),
+            'merchant_key' => env('URWAY_MERCHANT_KEY'),
+            'currency' => env('URWAY_CURRENCY', 'SAR'),
+            'country' => env('URWAY_COUNTRY', 'SA'),
+            'merchant_ip' => env('URWAY_MERCHANT_IP'),
+            'endpoint' => env('URWAY_ENDPOINT', 'https://payments-dev.urway-tech.com/URWAYPGService/transaction/jsonProcess/JSONrequest'),
+            'inquiry_endpoint' => env('URWAY_INQUIRY_ENDPOINT', env('URWAY_ENDPOINT', 'https://payments-dev.urway-tech.com/URWAYPGService/transaction/jsonProcess/JSONrequest')),
+            'plans' => [
+                'pro' => (int) env('URWAY_PRO_PRICE_MINOR', 4900),
+                'team' => (int) env('URWAY_TEAM_PRICE_MINOR', 14900),
+            ],
+        ],
     ],
 
 ];

@@ -31,6 +31,7 @@ const form = reactive({ ...blank });
 const celebratingId = ref(null);
 const draggingId = ref(null);
 const dropStatus = ref(null);
+const mobileBoard = ref('pending');
 
 const refresh = () => invalidate('/tasks', '/dashboard', '/notifications');
 const sendStatus = ({ taskId, status, boardPosition }) => api.patch(`/tasks/${taskId}`, { status, ...(boardPosition === undefined ? {} : { boardPosition }) });
@@ -70,6 +71,10 @@ function openDialog(task = null) {
 }
 function confirmRemove(task) {
     if (window.confirm(t('هل تريد حذف المهمة؟'))) remove.mutate(task.id);
+}
+function moveToStatus(task, event) {
+    const status = event.target.value;
+    if (status && status !== task.status) void changeStatus(task, status, countOf(status));
 }
 async function changeStatus(task, status, boardPosition) {
     const update = { taskId: task.id, status, ...(boardPosition === undefined ? {} : { boardPosition }) };
@@ -115,8 +120,9 @@ function resetFilters() {
             <div class="task-filters"><RecordControls v-model="filters" v-model:search="search" :status-options="statusOptions" @reset="resetFilters"><select v-model="category" aria-label="القسم"><option value="all">كل الأقسام</option><option v-for="(label, key) in taskAreaLabels" :key="key" :value="key">{{ $t(label) }}</option></select></RecordControls></div>
             <SkeletonCards v-if="query.isLoading" :count="4" label="جارِ تحميل لوحة مهامك..." />
             <div v-else-if="query.isError" class="module-empty"><h3>تعذر الاتصال</h3><AppButton @click="query.refetch()">إعادة المحاولة</AppButton></div>
-            <div v-else class="task-board">
-                <section v-for="column in board" :key="column.status" class="task-board-column" :class="[column.tone, { 'drop-target': dropStatus === column.status }]" @dragover.prevent="dropStatus = draggingId ? column.status : null" @drop="drop(column.status)">
+            <div v-else class="task-board" :class="{ 'mobile-board': mobileBoard }" :data-mobile-status="mobileBoard">
+                <nav class="mobile-task-stages" aria-label="مراحل المهام"><button v-for="column in columns" :key="column.status" :class="{ active: mobileBoard === column.status }" @click="mobileBoard = column.status">{{ $t(column.label) }} <b>{{ countOf(column.status) }}</b></button></nav>
+                <section v-for="column in board" :key="column.status" class="task-board-column" :class="[column.tone, { 'drop-target': dropStatus === column.status }]" :data-status="column.status" @dragover.prevent="dropStatus = draggingId ? column.status : null" @drop="drop(column.status)">
                     <header><div><span class="board-status-dot" /><h2>{{ $t(column.label) }}</h2><small>{{ $t(column.hint) }}</small></div><b>{{ column.tasks.length }}</b></header>
                     <TransitionGroup name="list" tag="div" class="task-board-stack">
                         <article v-for="task in column.tasks" :key="task.id" draggable="true" class="task-board-card" :class="{ dragging: draggingId === task.id, celebrate: celebratingId === task.id }" @dragstart="draggingId = task.id" @dragend="draggingId = dropStatus = null">
@@ -124,7 +130,7 @@ function resetFilters() {
                             <span v-if="celebratingId === task.id" class="task-celebration" aria-hidden="true"><Sparkles :size="22" /><i /><i /><i /></span>
                             <h3>{{ task.title }}</h3><p v-if="task.description">{{ task.description }}</p>
                             <div class="task-board-meta"><span>{{ $t(taskAreaLabels[task.category]) }}</span><span>{{ $t(cadenceLabels[task.cadence]) }}</span><span v-if="task.dueAt">{{ formatDate(task.dueAt) }}</span></div>
-                            <footer><button @click="openDialog(task)"><PenLine :size="13" /> تعديل</button><button class="danger" @click="confirmRemove(task)"><Trash2 :size="13" /> حذف</button></footer>
+                            <footer><label class="task-move-control"><span>{{ $t('نقل إلى') }}</span><select :value="task.status" aria-label="تغيير حالة المهمة" @change="moveToStatus(task, $event)"><option v-for="column in columns" :key="column.status" :value="column.status">{{ $t(column.label) }}</option></select></label><button @click="openDialog(task)"><PenLine :size="13" /> تعديل</button><button class="danger" @click="confirmRemove(task)"><Trash2 :size="13" /> حذف</button></footer>
                         </article>
                         <div v-if="!column.tasks.length" key="empty" class="task-board-empty">اسحب مهمة هنا أو أضف مهمة جديدة.</div>
                     </TransitionGroup>

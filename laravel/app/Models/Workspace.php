@@ -8,6 +8,11 @@ class Workspace extends BaseModel
 {
     protected $table = 'workspaces';
 
+    protected function casts(): array
+    {
+        return ['plan_expires_at' => 'datetime'];
+    }
+
     public function members(): HasMany
     {
         return $this->hasMany(WorkspaceMember::class);

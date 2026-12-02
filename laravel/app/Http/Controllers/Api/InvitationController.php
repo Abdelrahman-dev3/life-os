@@ -76,7 +76,7 @@ class InvitationController extends Controller
 
     private function assertHasRoom(Workspace $workspace): void
     {
-        $entitlements = $this->workspaces->entitlements($workspace->plan);
+        $entitlements = $this->workspaces->entitlements($this->workspaces->effectivePlan($workspace));
         abort_unless($entitlements['canInvite'], 403, 'دعوات الفريق متاحة ضمن باقة فريق.');
         abort_if($workspace->members()->count() >= $entitlements['maxMembers'], 422, 'بلغت المساحة الحد الأقصى للأعضاء.');
     }

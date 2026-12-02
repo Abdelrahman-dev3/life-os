@@ -11,6 +11,7 @@ use App\Models\Task;
 use App\Models\User;
 use App\Models\UserNotification;
 use App\Support\LifeOptions;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -29,6 +30,47 @@ class LifeRecorder
 
             return $task;
         });
+    }
+
+    /** Start the next occurrence of completed recurring tasks, preserving each completed task as history. */
+    public function refreshRecurringTasks(User $user): int
+    {
+        $created = 0;
+
+        DB::transaction(function () use ($user, &$created): void {
+            $now = now();
+
+            $user->tasks()->where('completed', true)->whereIn('cadence', ['daily', 'weekly', 'monthly'])
+                ->whereDoesntHave('nextOccurrence')
+                ->where('updated_at', '<=', $now->copy()->startOfDay())
+                ->orderBy('id')->lockForUpdate()->get()->each(function (Task $task) use (&$created): void {
+                    $nextDue = match ($task->cadence) {
+                        'daily' => CarbonImmutable::parse($task->updated_at)->addDay(),
+                        'weekly' => CarbonImmutable::parse($task->updated_at)->addWeek(),
+                        'monthly' => CarbonImmutable::parse($task->updated_at)->addMonthNoOverflow(),
+                    };
+
+                    if ($nextDue->isFuture()) {
+                        return;
+                    }
+
+                    $this->createTask($task->user, [
+                        'title' => $task->title,
+                        'description' => $task->description,
+                        'category' => $task->category,
+                        'priority' => $task->priority,
+                        'status' => 'pending',
+                        'cadence' => $task->cadence,
+                        'board_position' => 0,
+                        'project_id' => $task->project_id,
+                        'due_at' => $task->due_at,
+                        'recurring_parent_id' => $task->id,
+                    ]);
+                    $created++;
+                });
+        });
+
+        return $created;
     }
 
     /** @param array<string, mixed> $attributes */

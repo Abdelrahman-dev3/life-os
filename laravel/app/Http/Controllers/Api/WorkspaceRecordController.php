@@ -51,7 +51,7 @@ class WorkspaceRecordController extends Controller
 
         $record = DB::transaction(function () use ($workspace, $user, $data) {
             $workspace->newQuery()->whereKey($workspace->id)->lockForUpdate()->first();
-            abort_if($workspace->records()->count() >= $this->workspaces->entitlements($workspace->plan)['maxSharedRecords'], 422, 'بلغت الحد الأقصى للسجلات المشتركة.');
+            abort_if($workspace->records()->count() >= $this->workspaces->entitlements($this->workspaces->effectivePlan($workspace))['maxSharedRecords'], 422, 'بلغت الحد الأقصى للسجلات المشتركة.');
             $record = $workspace->records()->create([...$this->columns($data), 'created_by_user_id' => $user->id]);
             $workspace->activities()->create(['record_id' => $record->id, 'actor_user_id' => $user->id, 'action' => 'created', 'metadata' => ['type' => $record->type]]);
 
@@ -81,6 +81,8 @@ class WorkspaceRecordController extends Controller
     {
         $membership = $this->workspaces->membership($request->user());
 
-        return $this->json(['workspaceId' => $membership->workspace_id, 'role' => $membership->role, 'plan' => $membership->workspace->plan, ...$this->workspaces->entitlements($membership->workspace->plan)]);
+        $plan = $this->workspaces->effectivePlan($membership->workspace);
+
+        return $this->json(['workspaceId' => $membership->workspace_id, 'role' => $membership->role, 'plan' => $plan, ...$this->workspaces->entitlements($plan)]);
     }
 }

@@ -46,12 +46,14 @@ return new class extends Migration
             $table->string('cadence', 16)->default('daily');
             $table->unsignedInteger('board_position')->default(0);
             $table->foreignId('project_id')->nullable()->constrained('personal_projects')->nullOnDelete();
+            $table->foreignId('recurring_parent_id')->nullable()->constrained('tasks')->nullOnDelete();
             $table->string('example_source_id', 220)->nullable();
             $table->timestamp('due_at')->nullable();
             $table->boolean('completed')->default(false);
             $table->timestamps();
             $table->index(['user_id', 'completed']);
             $table->index(['user_id', 'status', 'board_position']);
+            $table->unique('recurring_parent_id');
         });
 
         Schema::create('goals', function (Blueprint $table) {

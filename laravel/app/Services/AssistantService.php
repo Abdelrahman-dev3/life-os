@@ -7,6 +7,7 @@ use App\Support\LifeOptions;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -52,9 +53,33 @@ class AssistantService
                     ],
                     'response_format' => ['type' => 'json_schema', 'json_schema' => ['name' => 'life_os_command', 'strict' => true, 'schema' => $this->schema()]],
                 ])->throw()->json('choices.0.message.content');
-        } catch (ConnectionException|RequestException $exception) {
-            report($exception);
-            abort(502, 'تعذر الوصول إلى المساعد الآن. حاول مرة أخرى.');
+        } catch (RequestException $exception) {
+            $status = $exception->response->status();
+            $providerError = $exception->response->json('error');
+            Log::warning('LIFE Assistant provider rejected the request.', [
+                'http_status' => $status,
+                'provider_error_code' => is_array($providerError) ? ($providerError['code'] ?? null) : null,
+                'provider_error_type' => is_array($providerError) ? ($providerError['type'] ?? null) : null,
+                'model' => $config['model'],
+                'endpoint' => parse_url($config['url'], PHP_URL_HOST),
+            ]);
+
+            $message = match ($status) {
+                400 => 'رفض مزود المساعد صيغة الطلب. راجع النموذج وإعدادات API.',
+                401, 403 => 'تعذر تصريح المساعد. تحقق من AI_API_KEY وصلاحياته.',
+                404 => 'لم يُعثر على النموذج أو مسار API. راجع AI_MODEL وAI_API_URL.',
+                429 => 'تجاوز مزود المساعد حد الاستخدام. تحقق من الرصيد والحدود.',
+                default => 'مزود المساعد لا يستجيب الآن. حاول مرة أخرى.',
+            };
+
+            abort(502, $message);
+        } catch (ConnectionException $exception) {
+            Log::warning('LIFE Assistant provider could not be reached.', [
+                'error' => $exception::class,
+                'model' => $config['model'],
+                'endpoint' => parse_url($config['url'], PHP_URL_HOST),
+            ]);
+            abort(502, 'تعذر الاتصال بمزود المساعد. تحقق من الشبكة وحاول مرة أخرى.');
         }
 
         $plan = is_string($content) ? json_decode($content, true) : null;

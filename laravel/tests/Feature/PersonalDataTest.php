@@ -8,6 +8,7 @@ use App\Models\PersonalProject;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class PersonalDataTest extends TestCase
@@ -43,6 +44,29 @@ class PersonalDataTest extends TestCase
 
         $this->patchJson("/api/v1/tasks/{$task->id}", ['status' => 'review'])->assertNoContent();
         $this->assertFalse($task->refresh()->completed);
+    }
+
+    public function test_due_completed_recurring_task_creates_only_one_new_occurrence(): void
+    {
+        Carbon::setTestNow('2026-12-02 12:00:00');
+        $task = Task::factory()->for($this->user)->completed()->create(['cadence' => 'daily', 'updated_at' => '2026-12-01 08:00:00']);
+
+        $this->getJson('/api/v1/tasks')->assertOk()->assertJsonCount(2);
+        $this->getJson('/api/v1/tasks')->assertOk()->assertJsonCount(2);
+
+        $this->assertDatabaseCount('tasks', 2);
+        $this->assertDatabaseHas('tasks', ['user_id' => $this->user->id, 'recurring_parent_id' => $task->id, 'status' => 'pending', 'completed' => false]);
+        Carbon::setTestNow();
+    }
+
+    public function test_completed_recurring_task_waits_until_the_next_cadence(): void
+    {
+        Carbon::setTestNow('2026-12-02 12:00:00');
+        Task::factory()->for($this->user)->completed()->create(['cadence' => 'weekly', 'updated_at' => '2026-12-02 08:00:00']);
+
+        $this->getJson('/api/v1/tasks')->assertOk()->assertJsonCount(1);
+
+        Carbon::setTestNow();
     }
 
     public function test_a_task_cannot_be_attached_to_another_users_project(): void

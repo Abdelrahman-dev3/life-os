@@ -16,6 +16,10 @@ class TaskController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+        if ($this->recorder->refreshRecurringTasks($request->user()) > 0) {
+            $request->user()->tasks()->where('status', 'pending')->orderBy('board_position')->orderByDesc('id')->first()?->update(['board_position' => 0]);
+        }
+
         return $this->json($request->user()->tasks()->orderBy('completed')->latest('updated_at')->get());
     }
 

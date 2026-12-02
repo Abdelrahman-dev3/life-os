@@ -48,16 +48,21 @@ class WorkspaceService
             : ['canInvite' => false, 'canCreateSharedRecords' => false, 'maxMembers' => 1, 'maxSharedRecords' => 0];
     }
 
+    public function effectivePlan(Workspace $workspace): string
+    {
+        return $workspace->plan_expires_at && $workspace->plan_expires_at->isPast() ? 'free' : $workspace->plan;
+    }
+
     /** @return array<string, mixed> */
     public function summary(Workspace $workspace): array
     {
-        return $workspace->only(['id', 'name', 'plan', 'owner_id']);
+        return [...$workspace->only(['id', 'name', 'owner_id']), 'plan' => $this->effectivePlan($workspace)];
     }
 
     public function assertCanWrite(WorkspaceMember $membership): void
     {
         abort_if($membership->role === 'viewer', 403, 'ليست لديك صلاحية تعديل السجلات المشتركة.');
-        abort_unless($this->entitlements($membership->workspace->plan)['canCreateSharedRecords'], 403, 'السجلات المشتركة متاحة ضمن باقة فريق.');
+        abort_unless($this->entitlements($this->effectivePlan($membership->workspace))['canCreateSharedRecords'], 403, 'السجلات المشتركة متاحة ضمن باقة فريق.');
     }
 
     /** Managers run editors and viewers; only the owner touches the manager role. */

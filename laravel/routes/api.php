@@ -33,6 +33,7 @@ Route::post('auth/register', [AuthController::class, 'register'])->middleware('t
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('auth.login');
 Route::post('auth/forgot-password', [PasswordResetController::class, 'store'])->middleware('throttle:account')->name('password.email');
 Route::post('auth/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:account')->name('password.update');
+Route::match(['get', 'post'], 'subscription/urway/return', [SubscriptionController::class, 'urwayReturn'])->name('subscription.urway-return');
 
 Route::middleware('auth')->group(function (): void {
     Route::post('auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
