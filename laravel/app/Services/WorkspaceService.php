@@ -6,6 +6,7 @@ use App\Models\AuditEvent;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Models\WorkspaceMember;
+use App\Models\SubscriptionPlan;
 use Illuminate\Support\Facades\DB;
 
 class WorkspaceService
@@ -43,9 +44,16 @@ class WorkspaceService
     /** @return array{canInvite: bool, canCreateSharedRecords: bool, maxMembers: int, maxSharedRecords: int} */
     public function entitlements(string $plan): array
     {
-        return $plan === 'team'
-            ? ['canInvite' => true, 'canCreateSharedRecords' => true, 'maxMembers' => 25, 'maxSharedRecords' => 5000]
-            : ['canInvite' => false, 'canCreateSharedRecords' => false, 'maxMembers' => 1, 'maxSharedRecords' => 0];
+        $subscriptionPlan = SubscriptionPlan::where('key', $plan)->first();
+        $maxMembers = $subscriptionPlan?->max_members ?? ($plan === 'team' ? 25 : 1);
+        $maxSharedRecords = $subscriptionPlan?->max_shared_records ?? ($plan === 'team' ? 5000 : 0);
+
+        return [
+            'canInvite' => $maxMembers > 1,
+            'canCreateSharedRecords' => $maxSharedRecords > 0,
+            'maxMembers' => $maxMembers,
+            'maxSharedRecords' => $maxSharedRecords,
+        ];
     }
 
     public function effectivePlan(Workspace $workspace): string

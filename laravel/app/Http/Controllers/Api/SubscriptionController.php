@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\BillingTransaction;
+use App\Models\SubscriptionPlan;
 use App\Models\WorkspaceMember;
 use App\Services\UrwayService;
 use App\Services\WorkspaceService;
@@ -25,7 +26,7 @@ class SubscriptionController extends Controller
 
     public function updateDemo(Request $request): JsonResponse
     {
-        $data = $request->validate(['plan' => ['required', Rule::in(['free', 'pro', 'team'])]]);
+        $data = $request->validate(['plan' => ['required', 'string', Rule::exists('subscription_plans', 'key')->where('active', true)]]);
         $membership = $this->workspaces->membership($request->user());
         abort_unless($membership->role === 'owner', 403);
         abort_unless(config('services.billing.demo'), 403);
@@ -39,10 +40,11 @@ class SubscriptionController extends Controller
 
     public function checkout(Request $request, UrwayService $urway): JsonResponse
     {
-        $data = $request->validate(['plan' => ['required', Rule::in(['pro', 'team'])]]);
+        $data = $request->validate(['plan' => ['required', 'string', Rule::exists('subscription_plans', 'key')->where('active', true)]]);
         $membership = $this->workspaces->membership($request->user());
         abort_unless($membership->role === 'owner', 403);
-        $amountMinor = (int) config("services.billing.urway.plans.{$data['plan']}");
+        $subscriptionPlan = SubscriptionPlan::where('key', $data['plan'])->where('active', true)->firstOrFail();
+        $amountMinor = $subscriptionPlan->price_minor;
 
         if (config('services.billing.demo') || ! config('services.billing.urway.enabled') || ! config('services.billing.urway.terminal_id') || ! config('services.billing.urway.password') || ! config('services.billing.urway.merchant_key') || $amountMinor < 1) {
             return response()->json(['ready' => false, 'message' => 'بوابة يورباي ليست مفعلة أو بيانات التاجر والأسعار ناقصة.']);
@@ -52,9 +54,10 @@ class SubscriptionController extends Controller
             'workspace_id' => $membership->workspace_id,
             'user_id' => $request->user()->id,
             'track_id' => (string) Str::uuid(),
-            'plan' => $data['plan'],
+            'plan' => $subscriptionPlan->key,
+            'period_months' => $subscriptionPlan->period_months,
             'amount_minor' => $amountMinor,
-            'currency' => config('services.billing.urway.currency'),
+            'currency' => $subscriptionPlan->currency,
             'status' => 'pending',
         ]);
 
@@ -110,7 +113,7 @@ class SubscriptionController extends Controller
                 ]);
                 $workspace = $locked->workspace()->lockForUpdate()->firstOrFail();
                 $periodStart = $workspace->plan_expires_at?->isFuture() ? $workspace->plan_expires_at : now();
-                $workspace->update(['plan' => $locked->plan, 'plan_expires_at' => $periodStart->copy()->addMonth()]);
+                $workspace->update(['plan' => $locked->plan, 'plan_expires_at' => $periodStart->copy()->addMonths($locked->period_months)]);
             });
         } elseif ($transaction->status === 'pending') {
             $transaction->update(['status' => 'failed', 'gateway_response' => $storedCallback]);
@@ -124,16 +127,13 @@ class SubscriptionController extends Controller
     {
         $workspace = $membership->workspace;
         $plan = $workspace->plan_expires_at && $workspace->plan_expires_at->isPast() ? 'free' : $workspace->plan;
+        $plans = SubscriptionPlan::where('active', true)->orWhere('key', $plan)->orderBy('sort_order')->orderBy('id')->get();
 
         return [
             'workspaceId' => $membership->workspace_id,
             'plan' => $plan,
             'planExpiresAt' => $workspace->plan_expires_at,
-            'prices' => [
-                'free' => 0,
-                'pro' => config('services.billing.urway.plans.pro') / 100,
-                'team' => config('services.billing.urway.plans.team') / 100,
-            ],
+            'plans' => $plans,
             'checkoutAvailable' => ! config('services.billing.demo') && config('services.billing.urway.enabled'),
             'mode' => config('services.billing.demo') ? 'demo' : (config('services.billing.urway.enabled') ? 'urway' : 'manual'),
         ];

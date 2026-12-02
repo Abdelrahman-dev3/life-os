@@ -10,7 +10,7 @@ class BillingTransaction extends BaseModel
 
     protected function casts(): array
     {
-        return ['amount_minor' => 'integer', 'gateway_response' => 'array', 'verified_at' => 'datetime'];
+        return ['amount_minor' => 'integer', 'period_months' => 'integer', 'gateway_response' => 'array', 'verified_at' => 'datetime'];
     }
 
     public function workspace(): BelongsTo

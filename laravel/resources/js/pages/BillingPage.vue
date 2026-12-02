@@ -9,14 +9,11 @@ import { planLabels } from '@/lib/labels';
 import { invalidate, useMutation, useQuery } from '@/lib/query';
 import { toast } from '@/lib/toast';
 
-const plans = [
-    { key: 'free', price: '0', icon: Sparkles, detail: 'للبداية الهادئة', features: ['مهام وأهداف شخصية', 'مجالات الحياة الأساسية', 'تصفية وفرز متقدم'] },
-    { key: 'pro', price: '49', icon: Crown, detail: 'لإيقاع أكثر تخصيصًا', features: ['كل مزايا الشخصي', 'مراجعات وتحليلات أعمق', 'أدوات مساعد LIFE المتقدمة'] },
-    { key: 'team', price: '149', icon: UsersRound, detail: 'للمساحات المشتركة', features: ['كل مزايا الاحترافي', 'دعوات وأدوار فريق', 'مساحة إدارة وتعاون أوضح'] },
-];
 const subscription = useQuery('/subscription', isAuthenticated);
+const plans = computed(() => subscription.data?.plans ?? []);
 const blockedPlan = ref(null);
 const currentPlan = computed(() => subscription.data?.plan ?? 'free');
+const currentPlanName = computed(() => plans.value.find(plan => plan.key === currentPlan.value)?.name ?? t(planLabels[currentPlan.value] ?? currentPlan.value));
 const isDemo = computed(() => subscription.data?.mode === 'demo');
 
 onMounted(() => {
@@ -35,26 +32,26 @@ const checkout = useMutation(plan => api.post('/subscription/checkout', { plan }
 const setDemoPlan = useMutation(plan => api.put('/subscription/demo', { plan }), {
     onSuccess: result => {
         blockedPlan.value = null;
-        toast.success('تم تغيير الباقة التجريبية', { description: `${t(planLabels[result.plan])} — ${t('دون أي رسوم أو عملية دفع.')}` });
+        toast.success('تم تغيير الباقة التجريبية', { description: `${t(planLabels[result.plan] ?? result.plan)} — ${t('دون أي رسوم أو عملية دفع.')}` });
 
         return invalidate('/subscription', '/team', '/workspace');
     },
 });
 const isPending = computed(() => checkout.isPending || setDemoPlan.isPending);
 function choose(plan) {
-    if (plan === currentPlan.value) return toast.message('هذه هي باقتك الحالية');
-    if (isDemo.value) return setDemoPlan.mutate(plan);
-    if (plan === 'free') return toast.message('تواصل مع الدعم للعودة إلى الباقة المجانية');
-    checkout.mutate(plan);
+    if (plan.key === currentPlan.value) return toast.message('هذه هي باقتك الحالية');
+    if (isDemo.value) return setDemoPlan.mutate(plan.key);
+    if (plan.priceMinor < 1) return toast.message('تواصل مع الدعم للعودة إلى الباقة المجانية');
+    checkout.mutate(plan.key);
 }
 </script>
 
 <template>
     <div v-if="!isAuthenticated" class="billing-access"><CreditCard :size="26" /><h1>اختر ما يناسب إيقاعك</h1><p>أنشئ حسابًا أو سجّل الدخول لرؤية حالة الاشتراك وإدارة الباقة.</p><AppButton @click="startLogin">إنشاء حساب أو تسجيل الدخول</AppButton></div>
     <div v-else class="billing-page">
-        <section class="billing-hero"><span><CreditCard :size="15" /> الاشتراك والباقات</span><h1>باقة تناسب طريقتك في التقدم.</h1><p>ابدأ مجانًا، ثم اختر مستوى الدعم والتعاون الذي تحتاجه عندما يكبر إيقاعك.</p><div class="billing-status"><i /> الباقة الحالية: <b>{{ $t(planLabels[currentPlan]) }}</b><em v-if="isDemo">وضع تجريبي</em></div></section>
+        <section class="billing-hero"><span><CreditCard :size="15" /> الاشتراك والباقات</span><h1>باقة تناسب طريقتك في التقدم.</h1><p>ابدأ مجانًا، ثم اختر مستوى الدعم والتعاون الذي تحتاجه عندما يكبر إيقاعك.</p><div class="billing-status"><i /> الباقة الحالية: <b>{{ currentPlanName }}</b><em v-if="isDemo">وضع تجريبي</em></div></section>
         <section v-if="isDemo" class="billing-demo" role="status"><span><Sparkles :size="18" /></span><div><b>وضع تجريبي — لا توجد مدفوعات</b><p>يمكنك تغيير الباقات لاختبار الصلاحيات. لن يتم سحب أي مبلغ.</p></div></section>
         <section v-if="blockedPlan" class="billing-blocked" role="status"><span><CreditCard :size="18" /></span><div><b>لم تتغير باقتك بعد</b><p>لم يتم تأكيد الدفع، لذلك لم تتغير باقتك.</p></div></section>
-        <section class="billing-plans"><article v-for="plan in plans" :key="plan.key" class="billing-plan" :class="{ featured: plan.key === 'pro' }"><span class="plan-icon"><component :is="plan.icon" :size="19" /></span><em v-if="plan.key === 'pro'">الأكثر توازنًا</em><h2>{{ $t(planLabels[plan.key]) }}</h2><p>{{ $t(plan.detail) }}</p><strong><small>ر.س</small>{{ subscription.data?.prices?.[plan.key] ?? plan.price }}<i>/ شهريًا</i></strong><ul><li v-for="feature in plan.features" :key="feature"><Check :size="14" /> {{ $t(feature) }}</li></ul><AppButton :variant="plan.key === currentPlan ? 'outline' : 'default'" :disabled="isPending" @click="choose(plan.key)">{{ plan.key === currentPlan ? $t('الباقة الحالية') : isPending ? $t('جارِ التحديث...') : $t(isDemo ? 'تجربة الباقة' : 'اختيار الباقة') }}</AppButton></article></section>
+        <section class="billing-plans"><article v-for="plan in plans" :key="plan.id" class="billing-plan" :class="{ featured: plan.key === 'pro' }"><span class="plan-icon"><component :is="plan.key === 'team' ? UsersRound : plan.key === 'pro' ? Crown : Sparkles" :size="19" /></span><em v-if="plan.key === 'pro'">الأكثر توازنًا</em><h2>{{ plan.name }}</h2><p>{{ plan.description }}</p><strong><small>{{ plan.currency === 'SAR' ? 'ر.س' : plan.currency }}</small>{{ (plan.priceMinor / 100).toFixed(2) }}<i>/ {{ plan.periodMonths }} شهر</i></strong><ul><li v-for="feature in plan.features ?? []" :key="feature"><Check :size="14" /> {{ feature }}</li></ul><AppButton :variant="plan.key === currentPlan ? 'outline' : 'default'" :disabled="isPending" @click="choose(plan)">{{ plan.key === currentPlan ? $t('الباقة الحالية') : isPending ? $t('جارِ التحديث...') : $t(isDemo ? 'تجربة الباقة' : 'اختيار الباقة') }}</AppButton></article></section>
     </div>
 </template>

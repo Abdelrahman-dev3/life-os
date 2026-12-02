@@ -91,6 +91,9 @@ Route::middleware('auth')->group(function (): void {
     Route::apiResource('support', SupportRequestController::class)->only(['index', 'store']);
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function (): void {
+        Route::get('plans', [AdminController::class, 'plans'])->name('plans.index');
+        Route::post('plans', [AdminController::class, 'storePlan'])->name('plans.store');
+        Route::patch('plans/{subscriptionPlan}', [AdminController::class, 'updatePlan'])->whereNumber('subscriptionPlan')->name('plans.update');
         Route::get('overview', [AdminController::class, 'overview'])->name('overview');
         Route::get('operations', [AdminController::class, 'operations'])->name('operations');
         Route::get('support', [AdminController::class, 'support'])->name('support');
